@@ -6,34 +6,49 @@
 <style>
 body { font-family: Arial; margin: 0; background: #111; color: white; text-align: center; }
 .card { background: white; color: #222; margin: 20px; padding: 25px; border-radius: 20px; }
-button { background: #1a73e8; color: white; padding: 12px 20px; border: none; border-radius: 10px; margin: 5px; font-size: 16px; width: 90%; }
+button { background: #1a73e8; color: white; padding: 12px; border: none; border-radius: 10px; margin: 5px; font-size: 16px; width: 90%; }
 .btn-back { background: #DD0000; display: block; color: white; padding: 12px; margin-top: 15px; border-radius: 10px; text-decoration: none; font-weight: bold; }
-#ergebnis { font-size: 20px; font-weight: bold; min-height: 30px; }
+#ergebnis { font-size: 19px; font-weight: bold; min-height: 30px; }
 </style>
 </head>
 <body>
 <div class="card">
 <h1>🎮 Deutsch Spiel!</h1>
-<p>Von Aymen Boukhari</p>
-<h2 id="frage">Was heißt "شكرا" auf Deutsch?</h2>
-<button onclick="check('Danke')">Danke</button>
-<button onclick="check('Hallo')">Hallo</button>
-<button onclick="check('Tschüss')">Tschüss</button>
+<p>Von Aymen Boukhari - Frage <span id="num">1</span>/10</p>
+<h2 id="frage"></h2>
+<div id="buttons"></div>
 <p id="ergebnis"></p>
-<p>Score: <span id="score">0</span></p>
-<a class="btn-back" href="index.html">⬅️ Zurück zur Website</a>
+<p>Score: <span id="score">0</span> / 10</p>
+<a class="btn-back" href="index.html">⬅️ Zurück</a>
 </div>
 <script>
-let score = 0;
-function check(a) {
-  if (a == 'Danke') {
-    score++;
-    document.getElementById('score').innerHTML = score;
-    document.getElementById('ergebnis').innerHTML = 'Richtig! Bravo! 🎉';
-  } else {
-    document.getElementById('ergebnis').innerHTML = 'Falsch! Versuch nochmal!';
-  }
+let fragen = [
+{q:"شكرا", a:"Danke", o:["Danke","Hallo","Tschüss"]},
+{q:"مرحبا", a:"Hallo", o:["Hallo","Bitte","Danke"]},
+{q:"وداعا", a:"Tschüss", o:["Tschüss","Ja","Nein"]},
+{q:"من فضلك", a:"Bitte", o:["Bitte","Nein","Gut"]},
+{q:"نعم", a:"Ja", o:["Ja","Nein","Gut"]},
+{q:"لا", a:"Nein", o:["Nein","Ja","Bitte"]},
+{q:"جيد", a:"Gut", o:["Gut","Ja","Hallo"]},
+{q:"ماء", a:"Wasser", o:["Wasser","Brot","Haus"]},
+{q:"بيت", a:"Haus", o:["Haus","Wasser","Brot"]},
+{q:"خبز", a:"Brot", o:["Brot","Haus","Wasser"]}
+];
+let i=0, score=0;
+function show(){
+document.getElementById('num').innerHTML=i+1;
+document.getElementById('frage').innerHTML='Was heißt "'+fragen[i].q+'" auf Deutsch?';
+let b=document.getElementById('buttons'); b.innerHTML='';
+fragen[i].o.forEach(x=>{
+let btn=document.createElement('button'); btn.innerHTML=x; btn.onclick=()=>check(x); b.appendChild(btn);
+});
 }
+function check(a){
+if(a==fragen[i].a){ score++; document.getElementById('score').innerHTML=score; document.getElementById('ergebnis').innerHTML='Richtig! 🎉'; }
+else { document.getElementById('ergebnis').innerHTML='Falsch! Richtig ist: '+fragen[i].a; }
+setTimeout(()=>{ i++; if(i>=10){ document.getElementById('frage').innerHTML='Fertig! Dein Score: '+score+'/10 🎉'; document.getElementById('buttons').innerHTML=''; document.getElementById('ergebnis').innerHTML=''; } else { document.getElementById('ergebnis').innerHTML=''; show(); } },1200);
+}
+show();
 </script>
 </body>
 </html>
