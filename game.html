@@ -5,21 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 body { font-family: Arial; margin: 0; background: #111; color: white; text-align: center; }
-.card { background: white; color: #222; margin: 20px; padding: 25px; border-radius: 20px; }
-button { background: #1a73e8; color: white; padding: 12px; border: none; border-radius: 10px; margin: 5px; font-size: 16px; width: 90%; }
-.btn-back { background: #DD0000; display: block; color: white; padding: 12px; margin-top: 15px; border-radius: 10px; text-decoration: none; font-weight: bold; }
+.header { background: linear-gradient(90deg, #000 33%, #DD0000 33%, #DD0000 66%, #FFCC00 66%); height: 8px; }
+.card { background: white; color: #222; margin: 20px; padding: 25px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+button { background: #1a73e8; color: white; padding: 15px; border: none; border-radius: 12px; margin: 8px 0; font-size: 17px; width: 100%; font-weight: bold; }
+.btn-back { background: #DD0000; display: block; color: white; padding: 15px; margin-top: 15px; border-radius: 12px; text-decoration: none; font-weight: bold; font-size: 17px; }
 #ergebnis { font-size: 19px; font-weight: bold; min-height: 30px; }
+.job { background: #1a73e8; color: white; display: inline-block; padding: 6px 15px; border-radius: 20px; font-weight: bold; }
 </style>
 </head>
 <body>
+<div class="header"></div>
 <div class="card">
 <h1>🎮 Deutsch Spiel!</h1>
-<p>Von Aymen Boukhari - Frage <span id="num">1</span>/10</p>
+<span class="job">Von Aymen Boukhari</span>
+<p>Frage <span id="num">1</span>/10 - Score: <span id="score">0</span></p>
 <h2 id="frage"></h2>
 <div id="buttons"></div>
 <p id="ergebnis"></p>
-<p>Score: <span id="score">0</span> / 10</p>
-<a class="btn-back" href="index.html">⬅️ Zurück</a>
+<a class="btn-back" href="index.html">⬅️ Zurück zur Website</a>
 </div>
 <script>
 let fragen = [
